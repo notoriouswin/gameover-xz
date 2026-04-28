@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GAMEOVER_XZ — As melhores promoções todos os dias!" />
+  <title>GAMEOVER_XZ | Links</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --cyan: #00C8FF;
+      --yellow: #FFD600;
+      --magenta: #FF2D78;
+      --dark: #0D0D12;
+      --surf: #141420;
+      --surf2: #1C1C2E;
+      --border: rgba(0, 200, 255, .15);
+      --text: #F0F0FF;
+      --muted: rgba(240, 240, 255, .5);
+      --fd: 'Rajdhani', sans-serif;
+      --fb: 'Barlow', sans-serif;
+      --eb: cubic-bezier(.34, 1.56, .64, 1);
+      --es: cubic-bezier(.4, 0, .2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--fb);
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* BG */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, .055) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 20%, transparent 75%);
+    }
+
+    .bg-glow {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .22;
+    }
+
+    .bg-glow--c {
+      width: 520px;
+      height: 320px;
+      background: var(--cyan);
+      top: -100px;
+      left: -120px;
+      animation: drift 9s ease-in-out infinite alternate;
+    }
+
+    .bg-glow--m {
+      width: 420px;
+      height: 260px;
+      background: var(--magenta);
+      bottom: 8%;
+      right: -110px;
+      animation: drift 11s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate(0, 0) scale(1)
+      }
+
+      to {
+        transform: translate(18px, 14px) scale(1.1)
+      }
+    }
+
+    /* PAGE */
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s var(--es), transform .65s var(--es);
+    }
+
+    .page.vis {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .65rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .logo-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 0 4px var(--surf), 0 0 32px rgba(0, 200, 255, .4), 0 0 64px rgba(255, 45, 120, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: flt 4s ease-in-out infinite;
+      transition: box-shadow .15s ease;
+    }
+
+    .logo-ring:hover {
+      box-shadow: 0 0 0 4px var(--surf), 0 0 50px rgba(0, 200, 255, .65), 0 0 90px rgba(255, 45, 120, .35);
+    }
+
+    @keyframes flt {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .logo-fb {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surf2);
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+    }
+
+    .logo-fb svg {
+      width: 54px;
+      height: 54px;
+    }
+
+    .brand {
+      font-family: var(--fd);
+      font-size: clamp(2rem, 9vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand span {
+      color: var(--cyan);
+      text-shadow: 0 0 22px rgba(0, 200, 255, .7);
+    }
+
+    .tagline {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: rgba(0, 200, 255, .07);
+      border: 1px solid rgba(0, 200, 255, .22);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: .03em;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.75)
+      }
+    }
+
+    /* BUTTONS */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      width: 100%;
+    }
+
+    .btn {
+      --c: var(--cyan);
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      width: 100%;
+      padding: .95rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--c) 20%, transparent);
+      background: var(--surf2);
+      color: var(--text);
+      font-family: var(--fb);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      cursor: pointer;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: transform 260ms var(--eb), border-color 220ms var(--es), box-shadow 220ms var(--es), background 220ms var(--es), opacity 260ms var(--es);
+    }
+
+    .btn.vis {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--c);
+      box-shadow: 0 0 10px var(--c);
+      border-radius: 0 2px 2px 0;
+      transition: width 220ms var(--es), opacity 220ms;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.016);
+      border-color: var(--c);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .35), 0 0 22px color-mix(in srgb, var(--c) 28%, transparent);
+      background: color-mix(in srgb, var(--c) 9%, var(--surf2));
+    }
+
+    .btn:hover::before {
+      width: 100%;
+      opacity: .07;
+    }
+
+    .btn:active {
+      transform: scale(.98);
+      box-shadow: none;
+    }
+
+    .btn-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--c) 14%, transparent);
+      color: var(--c);
+      transition: background 220ms, transform 260ms var(--eb);
+    }
+
+    .btn-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .btn:hover .btn-icon {
+      background: color-mix(in srgb, var(--c) 26%, transparent);
+      transform: rotate(-6deg) scale(1.12);
+    }
+
+    .btn-label {
+      flex: 1;
+      text-align: left;
+    }
+
+    .btn-arrow {
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: transform 220ms var(--eb), color 150ms;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(5px);
+      color: var(--c);
+    }
+
+    .btn-ripple {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(circle at center, color-mix(in srgb, var(--c) 45%, transparent) 0%, transparent 70%);
+    }
+
+    .btn.clicked .btn-ripple {
+      animation: rpl .42s ease forwards;
+    }
+
+    @keyframes rpl {
+      0% {
+        opacity: .55;
+        transform: scale(.4)
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.7)
+      }
+    }
+
+    .btn--wa {
+      --c: #25D366;
+      box-shadow: 0 4px 18px rgba(37, 211, 102, .12);
+    }
+
+    .btn--tg {
+      --c: #29A9EB;
+    }
+
+    .btn--ig {
+      --c: #E1306C;
+    }
+
+    .btn--tt {
+      --c: #29A9EB;
+    }
+
+    .btn--kw {
+      --c: var(--yellow);
+    }
+
+    /* PROOF */
+    .proof {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      padding: .9rem 1.1rem;
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 14px;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .81rem;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: .7rem;
+      color: rgba(240, 240, 255, .22);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    @media (min-width:500px) {
+      .page {
+        padding: 2.5rem 1.5rem 3.5rem;
+      }
+
+      .logo-ring {
+        width: 128px;
+        height: 128px;
+      }
+
+      .btn {
+        padding: 1.05rem 1.4rem;
+        font-size: 1.05rem;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--c" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--m" aria-hidden="true"></div>
+
+  <main class="page" id="page">
+
+    <header class="header">
+      <div class="logo-ring" id="logoRing">
+        <img src="gameoverxz_logo.jpeg" alt="Logo GAMEOVER_XZ" class="logo-img"
+          onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'" />
+        <div class="logo-fb" id="logoFb">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="12" x2="10" y2="12" />
+            <line x1="8" y1="10" x2="8" y2="14" />
+            <circle cx="15" cy="11" r=".6" fill="currentColor" />
+            <circle cx="17" cy="13" r=".6" fill="currentColor" />
+            <path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+        </div>
+      </div>
+
+      <h1 class="brand">GAMEOVER<span>_XZ</span></h1>
+      <p class="tagline">As melhores promoções todos os dias 🔥</p>
+      <div class="badge"><span class="badge-dot"></span>+200 promoções por dia</div>
+    </header>
+
+    <section class="links" aria-label="Links principais">
+
+      <a href="https://chat.whatsapp.com/FiUr4ItUhWVAC6YLvjWQJs?mode=gi_t
+" class="btn btn--wa" target="_blank" rel="noopener" data-label="WhatsApp">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.847L.057 23.428a.5.5 0 0 0 .619.61l5.783-1.524A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.647-.523-5.148-1.428l-.369-.218-3.818 1.006 1.022-3.728-.24-.383A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+          </svg>
+        </span>
+        <span class="btn-label">Grupo do WhatsApp</span>
+        <span class="btn-arrow">→</span>
+        <span class="btn-ripple"></span>
+      </a>
+
+      <a href="https://t.me/gameoverofertas_xz" class="btn btn--tg" target="_blank" rel="noopener" data-label="Telegram">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+        </span>
+        <span class="btn-label">Canal do Telegram</span>
+        <span class="btn-arrow">→</span>
+        <span class="btn-ripple"></span>
+      </a>
+
+           <a href="https://www.facebook.com/share/14a8bVgMpGN/?mibextid=wwXIfr" class="btn btn--tt" target="_blank" rel="noopener" data-label="TikTok">
+        <span class="btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+            <path
+              d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+          </svg>
+        </span>
+        <span class="btn-label">Facebook</span>
+        <span class="btn-arrow">→</span>
+        <span class="btn-ripple"></span>
+      </a>
+
+      <a href="https://www.instagram.com/gameover_xz?igsh=cmRqaTdqbWMyMjJ1&utm_source=qr
+" class="btn btn--ig" target="_blank" rel="noopener"
+        data-label="Instagram">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </span>
+        <span class="btn-label">Instagram</span>
+        <span class="btn-arrow">→</span>
+        <span class="btn-ripple"></span>
+      </a>
+
+
+
+      <a href="https://k.kwai.com/u/@DanteCortes/FCwMs4A4" class="btn btn--kw" target="_blank" rel="noopener" data-label="Kwai">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 6.5l-4-4-7 7-3-3L3 10.5l4 4 3-3 7 7 4-4-7-7z" />
+          </svg>
+        </span>
+        <span class="btn-label">Kwai</span>
+        <span class="btn-arrow">→</span>
+        <span class="btn-ripple"></span>
+      </a>
+
+    </section>
+
+    <section class="proof" aria-label="Diferenciais">
+      <div class="proof-item"><span>🏆</span><span>Promoções confiáveis e com frete grátis</span></div>
+      <div class="proof-item"><span>⚡</span><span>Alertas em tempo real antes de esgotar</span></div>
+      <div class="proof-item"><span>🎮</span><span>Games, academia, e muito mais todo dia</span></div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2025 GAMEOVER_XZ · Todos os direitos reservados</p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      // Fade-in da página
+      var page = document.getElementById('page');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { page.classList.add('vis'); }); });
+
+      // Stagger dos botões
+      document.querySelectorAll('.btn').forEach(function (btn, i) {
+        setTimeout(function () { btn.classList.add('vis'); }, 250 + i * 110);
+      });
+
+      // Ripple no clique
+      document.querySelectorAll('.btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          this.classList.remove('clicked');
+          void this.offsetWidth;
+          this.classList.add('clicked');
+          var self = this;
+          setTimeout(function () { self.classList.remove('clicked'); }, 480);
+        });
+      });
+
+      // Flash na logo
+      var ring = document.getElementById('logoRing');
+      if (ring) {
+        ring.addEventListener('click', function () {
+          ring.style.transition = 'box-shadow .1s ease';
+          ring.style.boxShadow = '0 0 0 4px #141420,0 0 60px #00C8FF,0 0 100px #FF2D78';
+          setTimeout(function () { ring.style.boxShadow = ''; setTimeout(function () { ring.style.transition = ''; }, 350); }, 200);
+        });
+      }
+    })();
+  </script>
+
+</body>
+
+</html>
